@@ -62,9 +62,29 @@ footer{margin-top:22px;font-size:14px;color:var(--soft)}
     <li><b>3</b><span>Cambia lo que está entre [corchetes] por tus datos.</span></li>
   </ol>
   <p class="note">En el computador, con la app de escritorio de ChatGPT o Claude, la IA hace el trabajo sola. En el chat del celular te guía paso a paso: ninguna IA puede manejar tu celular por ti. Y ninguno de estos prompts borra ni cambia nada sin tu permiso.</p>
-  <nav class="index" aria-label="Prompts"><a href="#legible">LEGIBLE</a><a href="#competencia">COMPETENCIA</a><a href="#fotos">FOTOS</a><a href="#resenas">RESEÑAS</a><a href="#numeros">NUMEROS</a><a href="#dedo">DEDO</a><a href="#google">GOOGLE</a><a href="#invisible">INVISIBLE</a><a href="#duplicados">DUPLICADOS</a><a href="#espacio">ESPACIO</a><a href="#wifi">WIFI</a><a href="#celular">CELULAR</a><a href="#compu">COMPU</a><a href="#tele">TELE</a><a href="#gastos">GASTOS</a><a href="#lenta">LENTA</a><a href="#botones">BOTONES</a><a href="#perfil">PERFIL</a><a href="#respuestas">RESPUESTAS</a></nav>
+  <nav class="index" aria-label="Prompts"><a href="#pruebas">PRUEBAS</a><a href="#legible">LEGIBLE</a><a href="#competencia">COMPETENCIA</a><a href="#resenas">RESEÑAS</a><a href="#numeros">NUMEROS</a><a href="#dedo">DEDO</a><a href="#google">GOOGLE</a><a href="#invisible">INVISIBLE</a><a href="#duplicados">DUPLICADOS</a><a href="#espacio">ESPACIO</a><a href="#wifi">WIFI</a><a href="#celular">CELULAR</a><a href="#compu">COMPU</a><a href="#tele">TELE</a><a href="#gastos">GASTOS</a><a href="#lenta">LENTA</a><a href="#botones">BOTONES</a><a href="#perfil">PERFIL</a><a href="#respuestas">RESPUESTAS</a></nav>
 
   <h2>La IA lo hace todo: tu página web y tu negocio</h2>
+    <article class="card" id="pruebas">
+      <p class="word">PRUEBAS</p>
+      <h3>7 pruebas a mi página web con un solo prompt</h3>
+      <p class="mode">🖥️ En el computador, la IA lo hace sola</p>
+      <p class="what">Le hace a tu página 7 pruebas en tamaño de celular y te entrega una tabla con qué pasó, qué falló y por dónde empezar.</p>
+      <p class="result"><b>Mi prueba:</b> A la mía se las hizo en 1 minuto y 33 segundos. Pasaron 5 y fallaron 2: el botón de WhatsApp casi no se leía y 10 botones eran muy pequeños.</p>
+      <pre id="p-pruebas">Hazle estas 7 pruebas a mi página web, en tamaño de celular: [tu página web]
+Hazlo tú, no me des pasos. Solo lee: no cambies ni publiques nada.
+1. Velocidad: cuántos segundos tarda en verse lo principal.
+2. Lectura: botones y textos con poco contraste (lo mínimo es 4,5) o con letra de menos de 12 px.
+3. Dedo: botones y enlaces que miden menos de 44 px.
+4. Fotos: cuánto pesa cada una y cuáles no están en formato liviano.
+5. Google: el título y la descripción de cada página, y si se cortan (60 y 160 letras).
+6. Lo que lee Google: si cada página le llega con su texto completo y ninguna está bloqueada.
+7. Enlaces: abre cada botón y cada enlace y dime cuáles están rotos.
+Entrégame una tabla: prueba, pasó o falló, el número que mediste y qué arreglar.
+Al final dime por cuál empezar. Sin tecnicismos.
+No inventes datos: si no pudiste medir algo, dilo.</pre>
+      <button class="copy" data-target="p-pruebas">Copiar prompt</button>
+    </article>
     <article class="card" id="legible">
       <p class="word">LEGIBLE</p>
       <h3>El botón de mi web casi no se lee</h3>
@@ -103,25 +123,6 @@ Entrégame una tabla comparando las cuatro y una lista corta: en qué gano, en q
 No inventes datos: si no pudiste medir algo, dilo.</pre>
       <button class="copy" data-target="p-competencia">Copiar prompt</button>
     </article>
-    <article class="card" id="fotos">
-      <p class="word">FOTOS</p>
-      <h3>Las fotos de mi web pesan demasiado</h3>
-      <p class="mode">🖥️ En el computador, la IA lo hace sola</p>
-      <p class="what">Aligera todas las fotos de tu página en una copia y te muestra el antes y el después.</p>
-      <p class="result"><b>Mi prueba:</b> 10 fotos de mi web pasaron de 1,6 MB a 0,4 MB, y se ven igual.</p>
-      <pre id="p-fotos">Aligera todas las fotos de mi página web sin que se note la diferencia.
-
-Hazlo tú, no me des pasos.
-- Busca todas las fotos de la carpeta de mi página: [carpeta del proyecto]
-- Trabaja en una copia. No toques las originales.
-- Conviértelas al formato más liviano que se vea igual, y achica las que sean más grandes de lo que se muestran.
-- No cambies las fotos que ya están livianas ni las imágenes que se usan al compartir el enlace en redes.
-- Muéstrame una tabla: foto, peso antes, peso después.
-- Dime el total antes y después.
-
-Cuando yo diga que sí, reemplaza las originales y actualiza la página. No publiques nada sin mi sí.</pre>
-      <button class="copy" data-target="p-fotos">Copiar prompt</button>
-    </article>
     <article class="card" id="resenas">
       <p class="word">RESEÑAS</p>
       <h3>No sé qué piden mis clientes</h3>
@@ -146,7 +147,7 @@ No inventes reseñas ni números. Si no pudiste leer suficientes, dilo.</pre>
       <h3>No sé qué video repetir</h3>
       <p class="mode">🖥️ En el computador, la IA lo hace sola</p>
       <p class="what">Entra a las estadísticas de tus redes y te dice qué funciona y qué no.</p>
-      <p class="result"><b>Mi prueba:</b> Mi video más visto no era de páginas web: era el de mi historia.</p>
+      <p class="result"><b>Mi prueba:</b> Mi más visto no fue el mejor editado: fue uno de octubre, con 606 vistas. Funciona lo personal, la plata y regalar algo concreto.</p>
       <pre id="p-numeros">Entra a las estadísticas de mis redes y dime qué está funcionando: [Instagram / YouTube / TikTok]
 
 Hazlo tú, no me des pasos. Solo lee: no publiques, no respondas ni cambies nada.
