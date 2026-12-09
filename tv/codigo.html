@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>clinica-sonrisa</title>
+<style>
+  :root { --bg:#0d1117; --panel:#161b22; --line:#30363d; --txt:#c9d1d9; --mut:#6e7681; --kw:#ff7b72; --str:#a5d6ff; --tag:#7ee787; --attr:#79c0ff; --fn:#d2a8ff; --ok:#3fb950; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { height:100%; background:var(--bg); color:var(--txt); font:20px/1.55 "SF Mono", Menlo, monospace; overflow:hidden; }
+  .bar { height:44px; background:var(--panel); border-bottom:1px solid var(--line); display:flex; align-items:center; gap:10px; padding:0 18px; }
+  .dot { width:13px; height:13px; border-radius:50%; } .r{background:#ff5f57}.y{background:#febc2e}.g{background:#28c840}
+  .tabs { display:flex; gap:4px; margin-left:24px; } .tab { padding:8px 16px; border-radius:8px 8px 0 0; color:var(--mut); font-size:15px; } .tab.on { background:var(--bg); color:var(--txt); }
+  .wrap { display:grid; grid-template-columns: 250px 1fr 420px; height:calc(100% - 44px); }
+  .side { background:var(--panel); border-right:1px solid var(--line); padding:18px 14px; font-size:16px; color:var(--mut); }
+  .side div { padding:5px 8px; border-radius:6px; } .side .on { background:#1f6feb33; color:var(--txt); }
+  .code { padding:22px 26px; overflow:hidden; white-space:pre; position:relative; }
+  .ln { color:#3d444d; display:inline-block; width:44px; text-align:right; margin-right:20px; user-select:none; }
+  .caret { display:inline-block; width:10px; height:22px; background:var(--txt); vertical-align:-4px; animation:b 1s steps(1) infinite; }
+  @keyframes b { 50% { opacity:0 } }
+  .chat { border-left:1px solid var(--line); background:var(--panel); padding:20px; font:16px/1.5 -apple-system, sans-serif; display:flex; flex-direction:column; gap:14px; overflow:hidden; }
+  .msg { padding:12px 14px; border-radius:12px; background:#21262d; }
+  .msg.me { background:#1f6feb33; align-self:flex-end; max-width:90%; }
+  .step { color:var(--mut); font-family:"SF Mono",Menlo,monospace; font-size:14px; }
+  .step b { color:var(--ok); font-weight:600; }
+  .kw{color:var(--kw)} .str{color:var(--str)} .tag{color:var(--tag)} .attr{color:var(--attr)} .fn{color:var(--fn)} .cm{color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+  <div class="tabs"><div class="tab on" id="t1">index.html</div><div class="tab" id="t2">estilos.css</div><div class="tab" id="t3">app.js</div></div></div>
+<div class="wrap">
+  <div class="side"><div>📁 clinica-sonrisa</div><div class="on" id="f1">&nbsp;&nbsp;index.html</div><div id="f2">&nbsp;&nbsp;estilos.css</div><div id="f3">&nbsp;&nbsp;app.js</div><div>&nbsp;&nbsp;📁 img</div></div>
+  <div class="code" id="code"></div>
+  <div class="chat" id="chat"><div class="msg me">Crea la página de Clínica Sonrisa con un botón de WhatsApp grande, verde oscuro y con el mensaje listo.</div></div>
+</div>
+<script>
+const files = [
+`<span class="cm">&lt;!-- Clínica Sonrisa · Bogotá --&gt;</span>
+<span class="tag">&lt;header</span> <span class="attr">class</span>=<span class="str">"nav"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;a</span> <span class="attr">class</span>=<span class="str">"logo"</span><span class="tag">&gt;</span>Clínica Sonrisa<span class="tag">&lt;/a&gt;</span>
+  <span class="tag">&lt;nav&gt;</span>Servicios · Precios · Ubicación<span class="tag">&lt;/nav&gt;</span>
+<span class="tag">&lt;/header&gt;</span>
+<span class="tag">&lt;section</span> <span class="attr">class</span>=<span class="str">"hero"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;h1&gt;</span>Tu sonrisa, sin dolor.<span class="tag">&lt;/h1&gt;</span>
+  <span class="tag">&lt;p&gt;</span>Odontología general y estética en Bogotá.<span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;a</span> <span class="attr">class</span>=<span class="str">"btn-wa"</span>
+     <span class="attr">href</span>=<span class="str">"https://wa.me/57XXXXXXXXXX?text=Hola,%20me%20interesa%20una%20cita"</span><span class="tag">&gt;</span>
+    Escríbenos por WhatsApp
+  <span class="tag">&lt;/a&gt;</span>
+<span class="tag">&lt;/section&gt;</span>
+<span class="tag">&lt;section</span> <span class="attr">id</span>=<span class="str">"servicios"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;article&gt;</span>Limpieza dental<span class="tag">&lt;/article&gt;</span>
+  <span class="tag">&lt;article&gt;</span>Diseño de sonrisa<span class="tag">&lt;/article&gt;</span>
+  <span class="tag">&lt;article&gt;</span>Ortodoncia<span class="tag">&lt;/article&gt;</span>
+<span class="tag">&lt;/section&gt;</span>`,
+`<span class="cm">/* botón de WhatsApp: verde oscuro, grande para el dedo */</span>
+<span class="fn">.btn-wa</span> {
+  <span class="attr">display</span>: <span class="str">block</span>;
+  <span class="attr">min-height</span>: <span class="str">56px</span>;
+  <span class="attr">padding</span>: <span class="str">18px 28px</span>;
+  <span class="attr">background</span>: <span class="str">#0b6b3a</span>;
+  <span class="attr">color</span>: <span class="str">#ffffff</span>;
+  <span class="attr">font-size</span>: <span class="str">20px</span>;
+  <span class="attr">border-radius</span>: <span class="str">16px</span>;
+}
+<span class="fn">.hero h1</span> {
+  <span class="attr">font-size</span>: <span class="str">clamp(40px, 8vw, 76px)</span>;
+  <span class="attr">letter-spacing</span>: <span class="str">-0.03em</span>;
+}
+<span class="kw">@media</span> (<span class="attr">max-width</span>: <span class="str">600px</span>) {
+  <span class="fn">.btn-wa</span> { <span class="attr">width</span>: <span class="str">100%</span>; }
+}`,
+`<span class="cm">// carga rápida: las fotos se cargan cuando se ven</span>
+<span class="kw">document</span>.<span class="fn">querySelectorAll</span>(<span class="str">'img'</span>).<span class="fn">forEach</span>(img =&gt; {
+  img.<span class="attr">loading</span> = <span class="str">'lazy'</span>;
+});
+
+<span class="cm">// el botón siempre visible en el celular</span>
+<span class="kw">const</span> btn = <span class="kw">document</span>.<span class="fn">querySelector</span>(<span class="str">'.btn-wa'</span>);
+<span class="kw">window</span>.<span class="fn">addEventListener</span>(<span class="str">'scroll'</span>, () =&gt; {
+  btn.<span class="attr">classList</span>.<span class="fn">toggle</span>(<span class="str">'fijo'</span>, <span class="kw">window</span>.scrollY &gt; <span class="str">400</span>);
+});`
+];
+const steps = ["Creando index.html", "Escribiendo estilos.css", "Agregando app.js", "Revisando en el celular"];
+const code = document.getElementById("code"), chat = document.getElementById("chat");
+function tokens(html){ const out=[]; const re=/(<[^>]+>|&[a-z]+;|.)/gs; let m; while((m=re.exec(html))) out.push(m[0]); return out; }
+async function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+async function typeFile(i){
+  ["t1","t2","t3"].forEach((t,k)=>document.getElementById(t).classList.toggle("on",k===i));
+  ["f1","f2","f3"].forEach((t,k)=>document.getElementById(t).classList.toggle("on",k===i));
+  const s=document.createElement("div"); s.className="step"; s.innerHTML="● "+steps[i]+"…"; chat.appendChild(s);
+  while(chat.children.length>9) chat.removeChild(chat.children[1]);
+  const tk=tokens(files[i]); let buf="";
+  for(const t of tk){ buf+=t; if(t.length===1){ render(buf); await sleep(t==="\n"?120:28+Math.random()*40); } }
+  render(buf,true); s.innerHTML="<b>✓</b> "+steps[i]; await sleep(2500);
+}
+function render(buf,done){
+  const lines=buf.split("\n"); code.innerHTML=lines.map((l,n)=>'<span class="ln">'+(n+1)+'</span>'+l).join("\n")+(done?"":'<span class="caret"></span>');
+}
+(async()=>{ for(;;){ for(let i=0;i<3;i++) await typeFile(i);
+  const s=document.createElement("div"); s.className="step"; s.innerHTML="<b>✓</b> "+steps[3]+": botón de 56 px, verde oscuro, mensaje listo"; chat.appendChild(s); await sleep(4000); } })();
+</script>
+</body>
+</html>

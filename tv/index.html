@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Velt Studio</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #0a1640; font-family: -apple-system, "Segoe UI", sans-serif; }
+  body { background: radial-gradient(120% 90% at 30% 20%, #16245a 0%, #0a1640 55%, #070f2e 100%); }
+  .stage { position: absolute; inset: 4vh 4vw; display: flex; align-items: center; justify-content: center; gap: 3vw; }
+  .desk { position: relative; width: 66vw; height: 82vh; border-radius: 1.2vw; overflow: hidden; background: #fff; box-shadow: 0 3vh 8vh rgba(0,0,0,.45); }
+  .desk .bar { height: 4.5vh; background: #e9edf6; display: flex; align-items: center; gap: .6vw; padding: 0 1.2vw; }
+  .desk .bar i { width: 1.1vh; height: 1.1vh; border-radius: 50%; display: block; }
+  .desk .url { margin-left: 2vw; flex: 1; height: 2.8vh; border-radius: 1.4vh; background: #fff; color: #4f5a75; font-size: 1.5vh; line-height: 2.8vh; padding: 0 1.2vw; }
+  .view { position: absolute; left: 0; right: 0; bottom: 0; overflow: hidden; background: #fff; }
+  .desk .view { top: 4.5vh; }
+  .phone { position: relative; width: 22vw; max-width: 46vh; height: 82vh; border-radius: 3.4vh; background: #111; padding: 1.4vh; box-shadow: 0 3vh 8vh rgba(0,0,0,.45); }
+  .phone .view { inset: 1.4vh; border-radius: 2.4vh; }
+  img { position: absolute; left: 0; top: 0; width: 100%; height: auto; will-change: transform; }
+  .tag { position: absolute; left: 4vw; bottom: 2vh; color: rgba(255,255,255,.75); font-size: 1.8vh; letter-spacing: .05em; }
+  .tag b { color: #fff; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="desk">
+      <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><div class="url" id="url">veltstudio.tech</div></div>
+      <div class="view" id="dv"><img id="d" alt=""></div>
+    </div>
+    <div class="phone"><div class="view" id="pv"><img id="p" alt=""></div></div>
+  </div>
+  <div class="tag"><b>Velt Studio</b> · Páginas web que te traen clientes</div>
+<script>
+  // Fotos reales de veltstudio.tech (7/12): bajan despacio, en bucle, español e inglés.
+  const pages = [["es-pc.jpg","es-cel.jpg","veltstudio.tech"],["en-pc.jpg","en-cel.jpg","veltstudio.tech/en"]];
+  const SCROLL_S = 75, PAUSE_S = 4;
+  const d = document.getElementById("d"), p = document.getElementById("p");
+  const dv = document.getElementById("dv"), pv = document.getElementById("pv"), url = document.getElementById("url");
+  let i = 0, t0 = 0;
+  function load() { const [a, b, u] = pages[i % pages.length]; d.src = a; p.src = b; url.textContent = u; t0 = performance.now(); }
+  function ease(x) { return x < .5 ? 2*x*x : 1 - Math.pow(-2*x + 2, 2) / 2; }
+  function frame(now) {
+    const t = (now - t0) / 1000;
+    let k = 0;
+    if (t < PAUSE_S) k = 0;
+    else if (t < PAUSE_S + SCROLL_S) k = ease((t - PAUSE_S) / SCROLL_S);
+    else if (t < 2*PAUSE_S + SCROLL_S) k = 1;
+    else { i++; load(); }
+    const md = Math.max(0, d.clientHeight - dv.clientHeight), mp = Math.max(0, p.clientHeight - pv.clientHeight);
+    d.style.transform = `translateY(${-k * md}px)`; p.style.transform = `translateY(${-k * mp}px)`;
+    requestAnimationFrame(frame);
+  }
+  load(); requestAnimationFrame(frame);
+</script>
+</body>
+</html>
