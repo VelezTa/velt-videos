@@ -62,9 +62,25 @@ footer{margin-top:22px;font-size:14px;color:var(--soft)}
     <li><b>3</b><span>Cambia lo que está entre [corchetes] por tus datos.</span></li>
   </ol>
   <p class="note">En el computador, con la app de escritorio de ChatGPT o Claude, la IA hace el trabajo sola. En el chat del celular te guía paso a paso: ninguna IA puede manejar tu celular por ti. Y ninguno de estos prompts borra ni cambia nada sin tu permiso.</p>
-  <nav class="index" aria-label="Prompts"><a href="#gastos-mes">GASTOS</a><a href="#reunion">REUNION</a><a href="#correos">CORREOS</a><a href="#pruebas">PRUEBAS</a><a href="#legible">LEGIBLE</a><a href="#competencia">COMPETENCIA</a><a href="#resenas">RESEÑAS</a><a href="#numeros">NUMEROS</a><a href="#dedo">DEDO</a><a href="#google">GOOGLE</a><a href="#invisible">INVISIBLE</a><a href="#duplicados">DUPLICADOS</a><a href="#espacio">ESPACIO</a><a href="#wifi">WIFI</a><a href="#celular">CELULAR</a><a href="#compu">COMPU</a><a href="#tele">TELE</a><a href="#gastos">GASTOS</a><a href="#lenta">LENTA</a><a href="#botones">BOTONES</a><a href="#perfil">PERFIL</a><a href="#respuestas">RESPUESTAS</a></nav>
+  <nav class="index" aria-label="Prompts"><a href="#podcast">PODCAST</a><a href="#cuaderno">CUADERNO</a><a href="#gastos-mes">GASTOS</a><a href="#reunion">REUNION</a><a href="#correos">CORREOS</a><a href="#pruebas">PRUEBAS</a><a href="#legible">LEGIBLE</a><a href="#competencia">COMPETENCIA</a><a href="#resenas">RESEÑAS</a><a href="#numeros">NUMEROS</a><a href="#dedo">DEDO</a><a href="#google">GOOGLE</a><a href="#invisible">INVISIBLE</a><a href="#duplicados">DUPLICADOS</a><a href="#espacio">ESPACIO</a><a href="#wifi">WIFI</a><a href="#celular">CELULAR</a><a href="#compu">COMPU</a><a href="#tele">TELE</a><a href="#gastos">GASTOS</a><a href="#lenta">LENTA</a><a href="#botones">BOTONES</a><a href="#perfil">PERFIL</a><a href="#respuestas">RESPUESTAS</a></nav>
 
   <h2>La IA hace esto por ti</h2>
+    <article class="card" id="podcast">
+      <p class="word">PODCAST</p>
+      <h3>Convierte cualquier documento en un podcast</h3>
+      <p class="mode">🎧 En Gemini Notebook, antes NotebookLM (gratis, de Google)</p>
+      <p class="what">Entra a notebook.google.com, sube tu PDF o tus apuntes, toca «Resumen en audio», pega esto en el cuadro «¿En qué deberían enfocarse…?» y toca «Generar ahora». En unos minutos tienes una conversación de dos voces en español con las ideas clave al final.</p>
+      <pre id="p-podcast">Haz el resumen en español latino, con un tono de conversación sencillo, como si me lo explicaran dos amigos. Explica las ideas principales del documento con ejemplos de la vida diaria y sin palabras técnicas. Al final, repasen una por una las 5 ideas más importantes para recordar.</pre>
+      <button class="copy" data-target="p-podcast">Copiar prompt</button>
+    </article>
+    <article class="card" id="cuaderno">
+      <p class="word">CUADERNO</p>
+      <h3>Tus notas del cuaderno, a Excel en 1 minuto</h3>
+      <p class="mode">📷 Con una foto en ChatGPT, Claude o Gemini</p>
+      <p class="what">Tómale una foto a tus notas escritas a mano, súbela al chat y pega esto. Te devuelve una tabla lista para pegar en Excel y te marca lo que no pudo leer.</p>
+      <pre id="p-cuaderno">Te envío una foto de mis notas escritas a mano. Pásalas a una tabla ordenada con estas columnas: Producto, Cantidad y Precio (cámbialas si mis notas tienen otras). Escribe los números sin símbolos para que pueda sumarlos en Excel. Si no entiendes una palabra o un número, escríbelo como lo leíste y márcalo con ⚠️ para que yo lo revise. Dame la tabla lista para copiar y pegar en Excel y, debajo, la lista de lo que marcaste.</pre>
+      <button class="copy" data-target="p-cuaderno">Copiar prompt</button>
+    </article>
     <article class="card" id="gastos-mes">
       <p class="word">GASTOS</p>
       <h3>¿En qué se fue mi plata este mes?</h3>
