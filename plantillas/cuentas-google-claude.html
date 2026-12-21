@@ -1,0 +1,60 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guía · Conecta varias cuentas de Google en Claude · VELTSTUDIO</title>
+<meta name="description" content="Guía gratuita de VELTSTUDIO para conectar varias cuentas de Gmail, Google Drive y Google Calendar en Claude y consultarlas desde una sola conversación.">
+<style>
+:root{--nv:#203B57;--iv:#F5F2E9;--sv:#92A99A;--bg:#D4B99A;--cb:#292929;--ac:#FF5A36}
+*{box-sizing:border-box;margin:0}body{background:var(--iv);color:var(--cb);font:17px/1.55 -apple-system,Helvetica,Arial,sans-serif;padding:28px 18px 60px}
+main{max-width:720px;margin:auto}small.k{font-weight:700;letter-spacing:.18em;color:var(--nv);font-size:13px}
+h1{font:italic 600 44px/1.05 Didot,"Bodoni 72",Georgia,serif;color:var(--nv);margin:10px 0 12px}h2{font-size:21px;color:var(--nv);margin:0 0 10px;display:flex;gap:10px;align-items:center}
+h2 b{background:var(--nv);color:var(--iv);border-radius:50%;width:30px;height:30px;display:inline-grid;place-items:center;font-size:15px;flex:none}
+.lead{color:#555;font-size:18px}.card{background:#fff;border-radius:22px;padding:22px;margin:18px 0;box-shadow:0 10px 30px rgba(32,59,87,.08)}
+ul,ol{padding-left:22px}li{margin:6px 0}pre{white-space:pre-wrap;background:var(--iv);border-radius:14px;padding:16px;font:15px/1.5 ui-monospace,Menlo,monospace}
+button{margin-top:12px;background:var(--nv);color:#fff;border:0;border-radius:30px;padding:12px 22px;font-weight:700;font-size:16px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{border-bottom:1px solid #eee;padding:8px 6px;text-align:left}th{color:var(--nv)}
+.chk li{list-style:none;margin-left:-22px}.chk li:before{content:"☐  ";color:var(--nv);font-weight:700}
+.warn{border-left:5px solid var(--ac)}footer{text-align:center;color:#888;font-size:14px;margin-top:30px}
+@media print{button{display:none}body{background:#fff}.card{box-shadow:none;border:1px solid #ddd}}
+</style></head><body><main>
+<small class="k">VELTSTUDIO · PLANTILLA GRATUITA</small>
+<h1>Capacitación con ChatGPT en vivo</h1>
+<p class="lead">Una dinámica para que un empleado nuevo aprenda a usar un sistema (pedidos, inventario, facturación…) con ChatGPT como instructor que ve la pantalla y le habla. La empresa define el procedimiento y supervisa.</p>
+
+<small class="k">VELTSTUDIO · GUÍA GRATUITA</small>
+<h1>Conecta varias cuentas de Google en Claude</h1>
+<p class="lead">Tu correo personal y el de tu negocio en la misma conversación. Claude busca en Gmail, Google Drive y Google Calendar de cada cuenta sin que tengas que cambiar de perfil.</p>
+
+<div class="card warn"><h2><b>!</b>Antes de empezar</h2><ul>
+<li>La función está en <b>beta</b> desde diciembre de 2026 y llega por etapas. Si todavía no ves la opción «Agregar otra cuenta», tu cuenta aún no la tiene: vuelve a revisar en unos días.</li>
+<li>Según lo anunciado, funciona en los planes <b>Free, Pro y Max</b> para cuentas personales. En planes de empresa (Team o Enterprise) depende de lo que active el administrador.</li>
+<li>Necesitas tener a mano la contraseña de cada cuenta de Google que vas a conectar.</li></ul></div>
+
+<div class="card"><h2><b>1</b>Conecta tu primera cuenta</h2><ol>
+<li>Entra a <b>claude.ai</b> (o a la app de escritorio) e inicia sesión.</li>
+<li>Abre el menú de tu perfil y entra a <b>Personalizar → Conectores</b>.</li>
+<li>Elige <b>Gmail</b> y toca <b>Conectar</b>.</li>
+<li>Inicia sesión con tu primera cuenta de Google y acepta los permisos que pide.</li></ol></div>
+
+<div class="card"><h2><b>2</b>Agrega la segunda cuenta</h2><ol>
+<li>En el mismo conector de Gmail, toca <b>Agregar otra cuenta</b>.</li>
+<li>Inicia sesión con la otra cuenta (por ejemplo, la del negocio).</li>
+<li>Repite con todas las cuentas que necesites.</li></ol></div>
+
+<div class="card"><h2><b>3</b>Suma Drive y Calendar</h2><ol>
+<li>En <b>Conectores</b>, abre <b>Google Drive</b> y conecta las mismas cuentas.</li>
+<li>Haz lo mismo con <b>Google Calendar</b>.</li>
+<li>Así Claude puede cruzar correos, archivos y eventos en una sola respuesta.</li></ol></div>
+
+<div class="card"><h2><b>4</b>Pruébalo con este pedido</h2><p>En un chat nuevo, revisa que los conectores estén activos (menú de herramientas, debajo del cuadro de texto) y escribe:</p>
+<pre id="p">Busca en mis dos correos las cotizaciones que recibí esta semana y organízalas en una tabla con: proveedor, concepto, valor y de qué cuenta llegó.</pre>
+<button onclick="navigator.clipboard.writeText(document.getElementById('p').innerText);this.textContent='¡Copiado!'">Copiar</button>
+<p style="margin-top:14px">Otras ideas:</p><ul>
+<li>«¿Qué reuniones tengo mañana en mis dos calendarios y cuál choca con otra?»</li>
+<li>«Encuentra en Drive la última propuesta que envié al cliente X y resume lo que pidió por correo.»</li></ul></div>
+
+<div class="card"><h2><b>5</b>Cuida tu información</h2><ul class="chk">
+<li>Conecta solo las cuentas que de verdad usas para trabajar.</li>
+<li>Revisa lo que Claude encuentra antes de reenviarlo o tomar decisiones con eso.</li>
+<li>Puedes desconectar una cuenta cuando quieras desde <b>Personalizar → Conectores</b>.</li></ul></div>
+
+<footer>Hecho por <b>VELTSTUDIO</b> · @veltstudio.tech · Los nombres de los menús pueden cambiar mientras la función está en beta.</footer>
+</main></body></html>
