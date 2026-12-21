@@ -1,0 +1,64 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plantilla · Capacitación con ChatGPT en vivo · VELTSTUDIO</title>
+<meta name="description" content="Plantilla gratuita de VELTSTUDIO para capacitar a un empleado nuevo con ChatGPT en vivo (cámara y voz), con supervisión de la empresa.">
+<style>
+:root{--nv:#203B57;--iv:#F5F2E9;--sv:#92A99A;--bg:#D4B99A;--cb:#292929;--ac:#FF5A36}
+*{box-sizing:border-box;margin:0}body{background:var(--iv);color:var(--cb);font:17px/1.55 -apple-system,Helvetica,Arial,sans-serif;padding:28px 18px 60px}
+main{max-width:720px;margin:auto}small.k{font-weight:700;letter-spacing:.18em;color:var(--nv);font-size:13px}
+h1{font:italic 600 44px/1.05 Didot,"Bodoni 72",Georgia,serif;color:var(--nv);margin:10px 0 12px}h2{font-size:21px;color:var(--nv);margin:0 0 10px;display:flex;gap:10px;align-items:center}
+h2 b{background:var(--nv);color:var(--iv);border-radius:50%;width:30px;height:30px;display:inline-grid;place-items:center;font-size:15px;flex:none}
+.lead{color:#555;font-size:18px}.card{background:#fff;border-radius:22px;padding:22px;margin:18px 0;box-shadow:0 10px 30px rgba(32,59,87,.08)}
+ul,ol{padding-left:22px}li{margin:6px 0}pre{white-space:pre-wrap;background:var(--iv);border-radius:14px;padding:16px;font:15px/1.5 ui-monospace,Menlo,monospace}
+button{margin-top:12px;background:var(--nv);color:#fff;border:0;border-radius:30px;padding:12px 22px;font-weight:700;font-size:16px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{border-bottom:1px solid #eee;padding:8px 6px;text-align:left}th{color:var(--nv)}
+.chk li{list-style:none;margin-left:-22px}.chk li:before{content:"☐  ";color:var(--nv);font-weight:700}
+.warn{border-left:5px solid var(--ac)}footer{text-align:center;color:#888;font-size:14px;margin-top:30px}
+@media print{button{display:none}body{background:#fff}.card{box-shadow:none;border:1px solid #ddd}}
+</style></head><body><main>
+<small class="k">VELTSTUDIO · PLANTILLA GRATUITA</small>
+<h1>Capacitación con ChatGPT en vivo</h1>
+<p class="lead">Una dinámica para que un empleado nuevo aprenda a usar un sistema (pedidos, inventario, facturación…) con ChatGPT como instructor que ve la pantalla y le habla. La empresa define el procedimiento y supervisa.</p>
+
+<div class="card"><h2><b>1</b>Antes de la sesión (15 min)</h2><ul>
+<li><b>Elige una sola tarea.</b> Ejemplo: «registrar un pedido nuevo».</li>
+<li><b>Prepara un caso de práctica</b> con datos ficticios. Nunca datos reales de clientes.</li>
+<li><b>Escribe cómo se ve «bien hecho»</b>: qué debe quedar seleccionado al final.</li>
+<li><b>Necesitas</b> ChatGPT en el celular con el modo de voz y la cámara (o compartir pantalla).</li></ul></div>
+
+<div class="card"><h2><b>2</b>Prompt para el instructor</h2><p>Llena lo que está entre [corchetes], activa el modo de voz con cámara y pega o dicta esto:</p>
+<pre id="p">Vas a ser mi instructor para aprender a usar [nombre del sistema], que la empresa usa para [para qué sirve]. Te voy a mostrar la pantalla con la cámara.
+Guíame un paso a la vez:
+1. Dime qué ves y para qué sirve esta pantalla.
+2. Léeme la solicitud que tengo que atender y resúmela en una frase.
+3. Dime qué opción elegir en cada campo y por qué. Espera a que yo lo haga antes de seguir.
+Si no alcanzas a leer algo, pídeme que acerque la cámara. No des por hecho un paso que no viste.
+Al final, revisa conmigo si lo seleccionado coincide con la solicitud, pero no confirmes ni envíes nada: eso lo valida mi supervisor.
+Habla en español, con frases cortas.</pre>
+<button onclick="navigator.clipboard.writeText(document.getElementById('p').innerText);this.textContent='¡Copiado!'">Copiar prompt</button></div>
+
+<div class="card"><h2><b>3</b>Durante la sesión (20 min)</h2><ol>
+<li>El empleado abre el caso de práctica y activa la cámara.</li>
+<li>Sigue las indicaciones de ChatGPT, paso por paso.</li>
+<li>Si la respuesta no coincide con el procedimiento de la empresa, gana el procedimiento: lo anota y pregunta.</li>
+<li>Repite con un segundo caso, esta vez explicándole él a ChatGPT qué va a hacer.</li></ol></div>
+
+<div class="card"><h2><b>4</b>Lista del supervisor</h2><ul class="chk">
+<li>El resultado final coincide con la solicitud del caso.</li>
+<li>El empleado sabe explicar por qué eligió cada opción.</li>
+<li>Se anotaron las dudas o los errores del instructor.</li>
+<li>No se usaron datos reales de clientes.</li>
+<li>El envío final lo aprobó una persona.</li></ul></div>
+
+<div class="card"><h2><b>5</b>Registro de avance</h2><table>
+<tr><th>Fecha</th><th>Tarea</th><th>Casos</th><th>Sin ayuda</th><th>Supervisor</th></tr>
+<tr><td>&nbsp;</td><td></td><td></td><td>Sí / No</td><td></td></tr>
+<tr><td>&nbsp;</td><td></td><td></td><td>Sí / No</td><td></td></tr>
+<tr><td>&nbsp;</td><td></td><td></td><td>Sí / No</td><td></td></tr></table></div>
+
+<div class="card warn"><h2><b>!</b>Cuidados</h2><ul>
+<li>La IA puede equivocarse, leer mal letra pequeña o perder movimientos rápidos. OpenAI advierte que incluso puede decir que terminaste un paso que te saltaste.</li>
+<li>Es un acompañante para aprender, no reemplaza el procedimiento ni la supervisión de la empresa.</li>
+<li>Revisa las políticas de tu empresa antes de mostrar pantallas con información interna.</li></ul></div>
+<button onclick="print()">Imprimir o guardar en PDF</button>
+<footer>Hecho por VELTSTUDIO · IA aplicada a negocios · @veltstudio.tech</footer>
+</main></body></html>
